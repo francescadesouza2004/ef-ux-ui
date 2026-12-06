@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTurno - Clínica Salud Integral</title>
+  <!-- Tipografía Nunito desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR CON 3 AYUDAS INMEDIATAS -->
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✚</span>
+        <div>
+          <h1 class="brand-title">MediTurno</h1>
+          <p class="brand-subtitle">Clínica Salud Integral</p>
+        </div>
+      </div>
+
+      <nav class="accessibility-bar" aria-label="Herramientas de ayuda y accesibilidad">
+        <button type="button" id="btn-font" class="btn-tool" aria-pressed="false">
+          <span aria-hidden="true">🔍</span> Aumentar letra
+        </button>
+
+        <button type="button" id="btn-contrast" class="btn-tool" aria-pressed="false">
+          <span aria-hidden="true">🌓</span> Alto contraste
+        </button>
+
+        <a href="tel:+51015550199" class="btn-call">
+          <span aria-hidden="true">📞</span> Llamar ayuda: (01) 555-0199
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container main-content" id="main">
+    <section class="intro">
+      <h2>Reserve su cita médica en 3 pasos sencillos</h2>
+      <p>Sin filas ni formularios largos. Toque una opción para continuar.</p>
+    </section>
+
+    <!-- INDICADOR DE PROGRESO -->
+    <ol class="stepper" aria-label="Progreso de reserva">
+      <li class="step active" id="ind-1">1. Especialidad</li>
+      <li class="step" id="ind-2">2. Día y Hora</li>
+      <li class="step" id="ind-3">3. Sus Datos</li>
+    </ol>
+
+    <!-- PASO 1: ELEGIR ESPECIALIDAD -->
+    <section class="card-section" id="paso-1" aria-labelledby="titulo-paso-1">
+      <h3 id="titulo-paso-1">Paso 1: Elija la especialidad médica</h3>
+      <div class="grid-cards">
+        <button type="button" class="choice-card selected" data-espec="Medicina General">
+          <span class="card-icon" aria-hidden="true">🩺</span>
+          <span class="card-title">Medicina General</span>
+          <span class="card-desc">Chequeos, malestares comunes y recetas</span>
+        </button>
+
+        <button type="button" class="choice-card" data-espec="Cardiología">
+          <span class="card-icon" aria-hidden="true">❤️</span>
+          <span class="card-title">Cardiología</span>
+          <span class="card-desc">Control de presión arterial y corazón</span>
+        </button>
+
+        <button type="button" class="choice-card" data-espec="Oftalmología">
+          <span class="card-icon" aria-hidden="true">👁️</span>
+          <span class="card-title">Oftalmología</span>
+          <span class="card-desc">Revisión de la vista y medida de lentes</span>
+        </button>
+
+        <button type="button" class="choice-card" data-espec="Traumatología">
+          <span class="card-icon" aria-hidden="true">🦴</span>
+          <span class="card-title">Traumatología</span>
+          <span class="card-desc">Dolor de huesos, rodillas y articulaciones</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PASO 2: ELEGIR DÍA Y HORARIO -->
+    <section class="card-section" id="paso-2" aria-labelledby="titulo-paso-2">
+      <h3 id="titulo-paso-2">Paso 2: Elija el día y horario disponible</h3>
+      <div class="schedule-grid">
+        <div class="field-group">
+          <label for="fecha-cita">Seleccione el día:</label>
+          <input type="date" id="fecha-cita" name="fecha-cita" value="2026-12-07" required />
+        </div>
+
+        <div class="field-group">
+          <span class="label-text">Seleccione un turno disponible:</span>
+          <div class="time-slots" role="group" aria-label="Horarios disponibles">
+            <button type="button" class="slot-btn selected" data-hora="08:30 a. m.">🌅 08:30 a. m.</button>
+            <button type="button" class="slot-btn" data-hora="10:00 a. m.">☀️ 10:00 a. m.</button>
+            <button type="button" class="slot-btn" data-hora="03:30 p. m.">🌤️ 03:30 p. m.</button>
+            <button type="button" class="slot-btn" data-hora="05:00 p. m.">🌆 05:00 p. m.</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3: 3 DATOS ESENCIALES Y CONFIRMACIÓN -->
+    <section class="card-section" id="paso-3" aria-labelledby="titulo-paso-3">
+      <h3 id="titulo-paso-3">Paso 3: Ingrese solo 3 datos para confirmar</h3>
+      <form id="form-reserva" class="patient-form">
+        <div class="form-row">
+          <div class="field-group">
+            <label for="dni">Número de DNI (8 dígitos):</label>
+            <input type="text" id="dni" name="dni" maxlength="8" inputmode="numeric" placeholder="Ejemplo: 08451234" required />
+          </div>
+
+          <div class="field-group">
+            <label for="nombre">Nombre y Apellido completo:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: María Elena Torres" required />
+          </div>
+
+          <div class="field-group">
+            <label for="celular">Número de Celular (para WhatsApp):</label>
+            <input type="tel" id="celular" name="celular" maxlength="9" inputmode="tel" placeholder="Ejemplo: 987654321" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <span aria-hidden="true">✅</span> Confirmar mi Cita Médica
+        </button>
+      </form>
+    </section>
+
+    <!-- COMPROBANTE DE CITA CONFIRMADA -->
+    <section class="receipt-box hidden" id="comprobante" role="status" aria-live="polite">
+      <h3>🎉 ¡Su cita está confirmada!</h3>
+      <p id="resumen-texto"></p>
+      <div class="receipt-actions">
+        <button type="button" id="btn-whatsapp" class="btn-whatsapp">
+          <span aria-hidden="true">💬</span> Enviar comprobante a mi WhatsApp
+        </button>
+        <button type="button" id="btn-nueva" class="btn-secondary">
+          Reservar otra cita
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Clínica Salud Integral — MediTurno</strong> | Atención preferencial accesible</p>
+      <p>¿Necesita ayuda para reservar? Llame gratis al <strong>(01) 555-0199</strong></p>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVIDAD BÁSICA PARA PROTOTIPO FUNCIONAL -->
+  <script>
+    const root = document.documentElement;
+    const btnFont = document.getElementById('btn-font');
+    const btnContrast = document.getElementById('btn-contrast');
+
+    // 1. Aumentar tamaño de letra
+    btnFont.addEventListener('click', () => {
+      const enlarged = root.classList.toggle('large-text');
+      btnFont.setAttribute('aria-pressed', enlarged);
+      btnFont.innerHTML = enlarged ? '🔍 Letra normal' : '🔍 Aumentar letra';
+    });
+
+    // 2. Modo alto contraste (fondo oscuro con letras amarillas)
+    btnContrast.addEventListener('click', () => {
+      const highContrast = document.body.classList.toggle('high-contrast');
+      btnContrast.setAttribute('aria-pressed', highContrast);
+      btnContrast.innerHTML = highContrast ? '☀️ Modo claro' : '🌓 Alto contraste';
+    });
+
+    // 3. Selección de especialidad y horario
+    let especialidadElegida = 'Medicina General';
+    let horaElegida = '08:30 a. m.';
+
+    document.querySelectorAll('.choice-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        especialidadElegida = card.dataset.espec;
+        document.getElementById('ind-2').classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        horaElegida = btn.dataset.hora;
+        document.getElementById('ind-3').classList.add('active');
+      });
+    });
+
+    // 4. Confirmación y comprobante
+    document.getElementById('form-reserva').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const dni = document.getElementById('dni').value.trim();
+      const fecha = document.getElementById('fecha-cita').value;
+
+      document.getElementById('resumen-texto').innerHTML =
+        `Paciente: <strong>${nombre}</strong> (DNI: ${dni})<br>` +
+        `Especialidad: <strong>${especialidadElegida}</strong><br>` +
+        `Fecha y Hora: <strong>${fecha} a las ${horaElegida}</strong>`;
+
+      const receipt = document.getElementById('comprobante');
+      receipt.classList.remove('hidden');
+      receipt.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-whatsapp').addEventListener('click', () => {
+      alert('Comprobante enviado por WhatsApp al número registrado.');
+    });
+
+    document.getElementById('btn-nueva').addEventListener('click', () => {
+      document.getElementById('comprobante').classList.add('hidden');
+      document.getElementById('form-reserva').reset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
